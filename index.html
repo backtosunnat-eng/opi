@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPI Assessment — Officer Personality Inventory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#161a13;
+    --bg2:#1e2318;
+    --panel:#242a1d;
+    --panel-2:#2b3222;
+    --line:#3a4130;
+    --parchment:#eee7d6;
+    --muted:#9aa089;
+    --brass:#b98f4e;
+    --brass-bright:#d8ad6d;
+    --red:#a1473f;
+    --green:#6f8f52;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(185,143,78,0.05), transparent 45%),
+      radial-gradient(ellipse at bottom right, rgba(111,143,82,0.04), transparent 50%),
+      var(--bg);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--brass);color:#161a13;}
+
+  .screen{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:32px 16px;
+  }
+  .hidden{display:none !important;}
+
+  /* ---------- Shared chrome ---------- */
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--brass);
+  }
+  .badge{
+    width:52px;height:52px;border-radius:50%;
+    border:2px solid var(--brass);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .badge svg{width:24px;height:24px;fill:var(--brass);}
+
+  /* ---------- Landing ---------- */
+  #landing .frame{
+    width:100%;max-width:560px;
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:48px 44px;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,.6);
+  }
+  .headline{
+    font-family:'Oswald',sans-serif;
+    font-weight:600;
+    font-size:38px;
+    letter-spacing:.01em;
+    margin:18px 0 6px;
+    color:var(--parchment);
+    text-transform:uppercase;
+  }
+  .headline em{
+    color:var(--brass-bright);
+    font-style:normal;
+  }
+  .sub{
+    color:var(--muted);
+    font-size:14.5px;
+    line-height:1.6;
+    margin-bottom:30px;
+    max-width:460px;
+  }
+  .field-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--brass);
+    margin-bottom:8px;
+    display:block;
+  }
+  input[type=text]{
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--line);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    padding:14px 16px;
+    border-radius:2px;
+    outline:none;
+    transition:border-color .2s;
+  }
+  input[type=text]:focus{border-color:var(--brass);}
+  .meta-row{
+    display:flex;gap:22px;
+    margin:26px 0 30px;
+    padding:16px 0;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .meta-item{flex:1;}
+  .meta-item .n{font-family:'Oswald',sans-serif;font-size:22px;color:var(--brass-bright);}
+  .meta-item .l{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:2px;}
+
+  button{
+    font-family:'Inter',sans-serif;
+    cursor:pointer;
+    border:none;
+    outline:none;
+  }
+  .btn-primary{
+    width:100%;
+    background:var(--brass);
+    color:#1a1a12;
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:16px 20px;
+    border-radius:2px;
+    transition:background .18s, transform .12s;
+  }
+  .btn-primary:hover{background:var(--brass-bright);}
+  .btn-primary:active{transform:scale(.99);}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+    padding:12px 18px;
+    border-radius:2px;
+    transition:all .15s;
+  }
+  .btn-ghost:hover{border-color:var(--brass);color:var(--brass-bright);}
+
+  /* ---------- Test screen ---------- */
+  #test-screen{justify-content:flex-start;padding-top:0;}
+  .topbar{
+    width:100%;
+    background:var(--bg2);
+    border-bottom:1px solid var(--line);
+    padding:14px 5vw;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    position:sticky;top:0;z-index:5;
+    flex-wrap:wrap;
+  }
+  .topbar-left{display:flex;align-items:center;gap:12px;}
+  .topbar-left .badge{width:36px;height:36px;}
+  .topbar-left .badge svg{width:17px;height:17px;}
+  .topbar-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--parchment);}
+  .topbar-title span{color:var(--brass-bright);}
+  .topbar-title .set-tag{
+    display:block;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:2px;
+  }
+  .topbar-right{display:flex;align-items:center;gap:18px;}
+  .timer{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:20px;font-weight:600;
+    color:var(--brass-bright);
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:3px;
+    letter-spacing:.05em;
+    display:flex;align-items:center;gap:8px;
+    min-width:108px;justify-content:center;
+  }
+  .timer.warn{color:#e7b155;border-color:#e7b155;}
+  .timer.danger{color:#e06a62;border-color:#e06a62;animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .timer svg{width:15px;height:15px;fill:currentColor;}
+  .candidate-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  }
+  .progress-track{
+    width:100%;height:3px;background:var(--line);
+  }
+  .progress-fill{
+    height:100%;background:linear-gradient(90deg,var(--brass),var(--brass-bright));
+    width:0%;transition:width .3s ease;
+  }
+
+  .q-wrap{
+    width:100%;max-width:760px;
+    margin:0 auto;
+    padding:48px 20px 90px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    min-height:calc(100vh - 63px);
+  }
+  .q-card{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:44px 40px;
+    animation:fadein .3s ease;
+  }
+  @keyframes fadein{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+  .q-index{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;color:var(--brass);
+    letter-spacing:.1em;
+    margin-bottom:14px;
+  }
+  .q-text{
+    font-family:'Oswald',sans-serif;
+    font-weight:500;
+    font-size:25px;
+    line-height:1.35;
+    color:var(--parchment);
+    margin-bottom:34px;
+    max-width:620px;
+  }
+  .q-situational{
+    font-family:'IBM Plex Mono',monospace;
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:14px;
+  }
+
+  /* likert row */
+  .likert{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .likert-opt{
+    flex:1 1 12%;
+    min-width:100px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+    padding:16px 8px 12px;
+    border:1px solid var(--line);
+    border-radius:2px;
+    background:var(--bg);
+    transition:all .15s;
+  }
+  .likert-opt:hover{border-color:var(--brass);background:var(--panel-2);}
+  .likert-opt .dot{
+    width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--muted);
+    transition:all .15s;
+    flex-shrink:0;
+  }
+  .likert-opt.selected{border-color:var(--brass-bright);background:rgba(185,143,78,0.14);}
+  .likert-opt.selected .dot{background:var(--brass-bright);border-color:var(--brass-bright);}
+  .likert-opt .lbl{
+    font-size:12px;
+    font-weight:500;
+    text-align:center;
+    color:var(--muted);
+    line-height:1.3;
+  }
+  .likert-opt.selected .lbl{color:var(--parchment);}
+
+  /* situational grid */
+  .sjt-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .sjt-opt{
+    border:1px solid var(--line);
+    background:var(--bg);
+    border-radius:2px;
+    padding:18px 18px;
+    text-align:left;
+    color:var(--parchment);
+    font-size:14.5px;
+    line-height:1.5;
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    transition:all .15s;
+  }
+  .sjt-opt .mark{
+    flex-shrink:0;width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--muted);margin-top:2px;
+  }
+  .sjt-opt:hover{border-color:var(--brass);background:var(--panel-2);}
+  .sjt-opt.selected{border-color:var(--brass-bright);background:rgba(185,143,78,0.14);}
+  .sjt-opt.selected .mark{background:var(--brass-bright);border-color:var(--brass-bright);}
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:32px;
+  }
+  .nav-row .btn-primary{width:auto;padding:14px 32px;}
+  .hint{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;color:var(--muted);
+    text-align:center;margin-top:18px;
+  }
+
+  /* ---------- Report ---------- */
+  #report-screen{align-items:stretch;padding:0;}
+  .report-wrap{
+    width:100%;max-width:920px;margin:0 auto;
+    padding:60px 20px 100px;
+  }
+  .report-head{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    flex-wrap:wrap;gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;margin-bottom:36px;
+  }
+  .report-title{font-family:'Oswald',sans-serif;font-size:30px;text-transform:uppercase;letter-spacing:.02em;}
+  .report-sub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:6px;}
+  .verdict-box{
+    text-align:right;
+  }
+  .verdict-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding:6px 14px;border-radius:2px;
+    border:1px solid var(--brass);
+    color:var(--brass-bright);
+    margin-bottom:8px;
+  }
+  .verdict-score{font-family:'Oswald',sans-serif;font-size:44px;color:var(--parchment);}
+  .verdict-score span{font-size:18px;color:var(--muted);}
+
+  .panel{
+    background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line);border-radius:2px;
+    padding:32px;margin-bottom:24px;
+  }
+  .panel h3{
+    font-family:'Oswald',sans-serif;font-size:17px;text-transform:uppercase;letter-spacing:.05em;
+    margin:0 0 20px;color:var(--brass-bright);
+  }
+
+  .trait-row{margin-bottom:20px;}
+  .trait-row:last-child{margin-bottom:0;}
+  .trait-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px;}
+  .trait-name{font-weight:600;color:var(--parchment);}
+  .trait-value{font-family:'IBM Plex Mono',monospace;color:var(--brass-bright);}
+  .bar-track{height:8px;background:var(--bg);border-radius:6px;overflow:hidden;border:1px solid var(--line);}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--brass),var(--brass-bright));border-radius:6px;transition:width 1s ease;}
+
+  .narrative p{font-size:15px;line-height:1.75;color:var(--parchment);margin:0 0 14px;}
+  .narrative p:last-child{margin-bottom:0;}
+
+  .tags-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .trait-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.04em;
+    padding:8px 14px;border:1px solid var(--line);border-radius:20px;color:var(--muted);
+  }
+  .trait-tag.strong{border-color:var(--brass);color:var(--brass-bright);}
+  .trait-tag.watch{border-color:var(--red);color:#d99490;}
+
+  .report-actions{display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;}
+
+  footer.disclaimer{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);
+    line-height:1.6;margin-top:30px;padding-top:20px;border-top:1px dashed var(--line);
+  }
+
+  @media (max-width:640px){
+    .q-text{font-size:20px;}
+    .q-card{padding:28px 20px;}
+    .sjt-grid{grid-template-columns:1fr;}
+    .headline{font-size:29px;}
+    #landing .frame{padding:36px 24px;}
+    .likert{gap:6px;}
+    .likert-opt{flex:1 1 45%;min-width:0;padding:12px 4px 10px;}
+    .likert-opt .lbl{font-size:10.5px;}
+    .verdict-box{text-align:left;}
+    .report-head{flex-direction:column;}
+    .topbar{padding:12px 16px;}
+    .timer{font-size:17px;padding:7px 12px;min-width:92px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== LANDING ===================== -->
+<div class="screen" id="landing">
+  <div class="frame">
+    <div class="eyebrow">Officer Selection Board · Form OPI-150</div>
+    <div class="headline">OPI <em>Assessment</em></div>
+    <div class="sub">
+      Officer Personality Inventory — a 150-item psychometric evaluation used in
+      military selection to profile temperament, discipline, leadership disposition,
+      and stress tolerance. Answer honestly and instinctively; there are no right or wrong answers.
+    </div>
+
+    <label class="field-label">Candidate Full Name</label>
+    <input type="text" id="candidateName" placeholder="e.g. Ahmed Raza Khan" autocomplete="off">
+
+    <div class="meta-row">
+      <div class="meta-item"><div class="n">150</div><div class="l">Total Items</div></div>
+      <div class="meta-item"><div class="n">30:00</div><div class="l">Time Limit</div></div>
+      <div class="meta-item"><div class="n">9</div><div class="l">Trait Scales</div></div>
+    </div>
+
+    <button class="btn-primary" id="startBtn" disabled>Begin Assessment</button>
+  </div>
+</div>
+
+<!-- ===================== TEST ===================== -->
+<div class="screen hidden" id="test-screen">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2 3 6v6c0 5 4 8.5 9 10 5-1.5 9-5 9-10V6l-9-4z"/></svg>
+      </div>
+      <div>
+        <div class="topbar-title">OPI <span>Dossier</span></div>
+        <span class="set-tag" id="setTag">Set 1</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="candidate-tag" id="candidateTag">CANDIDATE —</div>
+      <div class="timer" id="timerBox">
+        <svg viewBox="0 0 24 24"><path d="M12 1a11 11 0 1 0 11 11A11 11 0 0 0 12 1zm1 11V6h-2v8h6v-2z"/></svg>
+        <span id="timerText">30:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="q-wrap">
+    <div class="q-card">
+      <div class="q-index" id="qIndex">ITEM 001 / 150</div>
+      <div id="qBody"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" id="prevBtn">← Previous</button>
+        <button class="btn-primary" id="nextBtn" disabled>Next →</button>
+      </div>
+    </div>
+    <div class="hint">Select the response that best reflects you, then continue.</div>
+  </div>
+</div>
+
+<!-- ===================== REPORT ===================== -->
+<div class="screen hidden" id="report-screen">
+  <div class="report-wrap">
+    <div class="report-head">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px;">Assessment Complete</div>
+        <div class="report-title">Personality Dossier</div>
+        <div class="report-sub" id="reportMeta">CANDIDATE: — · DATE: — · FORM OPI-150</div>
+      </div>
+      <div class="verdict-box">
+        <div class="verdict-tag" id="verdictTag">EVALUATING</div>
+        <div class="verdict-score" id="verdictScore">--<span>/100</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Trait Profile</h3>
+      <div id="traitBars"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Psychological Summary</h3>
+      <div class="narrative" id="narrativeText"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Key Indicators</h3>
+      <div class="tags-row" id="tagsRow"></div>
+    </div>
+
+    <div class="report-actions">
+      <button class="btn-primary" style="width:auto;padding:14px 30px;" id="restartBtn">Restart Assessment</button>
+      <button class="btn-ghost" id="printBtn">Print / Save PDF</button>
+    </div>
+
+    <footer class="disclaimer">
+      This assessment is a self-report psychometric screening tool modeled on standard
+      military Officer Personality Inventory formats. It is intended for practice, training
+      and preliminary self-insight purposes and does not constitute an official evaluation
+      by any armed forces recruitment or selection authority.
+    </footer>
+  </div>
+</div>
+
+<script>
+/* =================================================================
+   QUESTION BANK  (paraphrased — not copied verbatim from any source)
+   trait codes: O=Openness C=Conscientiousness E=Extraversion
+                A=Agreeableness N=Neuroticism(inverted->Stability) V=Integrity
+   rev: true  -> answer is reverse-keyed for that trait
+   lead: true -> also feeds the Leadership & Initiative composite
+   skip: true -> filler item, not scored
+================================================================= */
+const LIKERT_LABELS = ["Strongly Disagree","Disagree","Slightly Disagree","Neutral","Slightly Agree","Agree","Strongly Agree"];
+
+const bank = [
+["Making new friends comes naturally to me.","E",false],
+["My imagination tends to be very vivid.","O",false],
+["I often find myself worrying.","N",true],
+["Big social gatherings energize me.","E",false],
+["I think art plays an important role in life.","O",false],
+["My temper rises quickly.","N",true],
+["In a group, I naturally step up to lead.","E",false,"lead"],
+["My feelings tend to run very deep.","N",true],
+["I frequently feel low or down.","N",true],
+["My schedule is rarely empty.","C",false],
+["I'd rather mix things up than repeat the same routine.","O",false],
+["I get intimidated quite easily.","N",true],
+["I'm drawn to excitement and thrills.","E",false],
+["Tackling complicated problems appeals to me.","O",false],
+["I tend to overeat.","C",true],
+["People often notice how cheerful I am.","E",false],
+["I panic quickly in tense moments.","N",true],
+["I generally give people my trust.","A",false],
+["I would never falsify my tax returns.","V",false],
+["I make sure people around me feel included.","A",false],
+["I'm content with very little.","A",false],
+["Being the focus of attention makes me uncomfortable.","E",true],
+["I feel compassion for people who are homeless.","A",false],
+["I usually see tasks through to a successful finish.","C",false],
+["I have a strong preference for order.","C",false],
+["I make an effort to stick to the rules.","C",false],
+["I move directly toward my objective.","C",false,"lead"],
+["I get routine tasks done immediately.","C",false],
+["I take care to avoid making errors.","C",false],
+["I tend to expect the worst outcome.","N",true],
+["Small things irritate me quickly.","N",true],
+["I often feel unhappy with who I am.","N",true],
+["I worry about making the wrong choice.","N",true],
+["Sometimes I can't explain my own actions.","N",true],
+["Events can easily overwhelm me.","N",true],
+["I open up to new people quickly.","E",false],
+["At social events, I chat with many different people.","E",false],
+["I tend to take the lead when working with others.","E",false,"lead"],
+["I'm constantly on the move.","E",false],
+["I actively look for adventure.","E",false],
+["I enjoy myself a great deal.","E",false],
+["I enjoy letting my imagination run wild.","O",false],
+["I pick up on what others are feeling.","A",false],
+["I enjoy reading demanding, thought-provoking material.","O",false],
+["I think right and wrong aren't always clear-cut.","O",false],
+["I generally assume people mean well.","A",false],
+["I follow rules closely.","C",false],
+["I notice what others need before they ask.","A",false],
+["I try hard to avoid confrontation.","A",false],
+["I'd rather not talk about myself.","E",true],
+["I feel for people less fortunate than me.","A",false],
+["I perform very well in whatever I do.","C",false],
+["I enjoy keeping things tidy.","C",false],
+["I follow through on my word.","V",false],
+["I put in a lot of effort in my work.","C",false],
+["I make sure I'm always ready for what's ahead.","C",false],
+["I'm careful about what I say.","C",false],
+["Many things make me anxious.","N",true],
+["I get upset over small things.","N",true],
+["I often feel low in spirit.","N",true],
+["Approaching new people is hard for me.","E",true],
+["I sometimes act in ways I later regret.","C",true],
+["At times I feel unable to cope.","N",true],
+["I feel at ease in the company of others.","E",false],
+["Being part of a group appeals to me.","E",false],
+["I can usually persuade others to act.","E",false,"lead"],
+["I keep myself occupied in my free time.","E",false],
+["I'm drawn to fast-paced action.","E",false],
+["I let my excitement show freely, like a child.","E",false],
+["I enjoy losing myself in daydreams.","O",false],
+["I notice beauty that others often overlook.","O",false],
+["I feel strongly about causes I believe in.","O",false],
+["My interests span a wide range of topics.","O",false],
+["I have a broad vocabulary.","O",false],
+["I believe offenders should be rehabilitated rather than only punished.","A",false],
+["I take people's word at face value.","A",false],
+["I use compliments strategically to get ahead.","A",true],
+["Helping others gives me real satisfaction.","A",false],
+["I dislike coming across as pushy.","A",false],
+["I see myself as an ordinary person.","A",false],
+["I value teamwork more than rivalry.","A",false],
+["I manage tasks with ease.","C",false],
+["I like everything done exactly right.","C",false],
+["I settle my bills on schedule.","C",false],
+["I follow through on my plans.","C",false],
+["I begin tasks without delay.","C",false],
+["Once I decide on a course, I stay on it.","C",false],
+["Stress builds up in me quickly.","N",true],
+["My mood is often low.","N",true],
+["I don't think highly of myself.","N",true],
+["I avoid drawing attention to myself.","E",true],
+["I sometimes overindulge, whether in food, spending, or similar.","C",true],
+["I struggle to make decisions.","C",true],
+["I behave naturally around other people.","E",false],
+["I like bringing others into what I'm doing.","E",false],
+["I try to sway others' views.","E",false,"lead"],
+["I can juggle several things at once.","C",false],
+["I enjoy the energy of a lively crowd.","E",false],
+["I approach life with a lot of laughter.","E",false],
+["I enjoy getting absorbed in my own thoughts.","O",false],
+["I find joy in life's small, simple pleasures.","O",false],
+["I like reflecting on myself and my life.","O",false],
+["I enjoy starting new projects.","O",false],
+["I can process a lot of information at once.","C",false],
+["I believe most people are fundamentally decent.","A",false],
+["I sometimes use people to get what I want.","A",true],
+["I care about what happens to others.","A",false],
+["I rarely boast about what I've accomplished.","A",false],
+["Others' sorrow affects me deeply.","A",false],
+["I stand firm in my convictions.","E",false,"lead"],
+["I thrive on order and consistency.","C",false],
+["I'm honest, even when it's difficult.","V",false],
+["I throw myself fully into tasks.","C",false],
+["I get started on work immediately.","C",false],
+["I dive into things without much thought.","C",true],
+["My problems tend to consume my attention.","N",true],
+["I sometimes lose my temper.","N",true],
+["My mood shifts often.","N",true],
+["I'm only really at ease with close friends.","E",true],
+["Emotions sometimes overwhelm me.","N",true],
+["I lift people's spirits.","A",false],
+["I take charge of situations.","E",false,"lead"],
+["I respond quickly to situations.","E",false],
+["I enjoy taking risks without much caution.","C",true],
+["I have a deep love of life.","E",false],
+["I let myself get carried away in fantasy.","O",false],
+["I make an effort to understand myself.","O",false],
+["I'd rather stick with the familiar than try something new.","O",true],
+["I like pondering abstract ideas.","O",false],
+["I keep myself informed on current affairs.","O",false,0,"skip"],
+["I hold onto a belief in humanity's basic goodness.","A",false],
+["I know how to work around the rules when needed.","C",true],
+["I try to find something good to say about everyone.","A",false],
+["I often disagree openly with others.","A",true],
+["I feel that I'm superior to most people.","A",true],
+["Other people's problems don't really concern me.","A",true],
+["I'm good at finding workable solutions.","O",false],
+["I work according to a plan.","C",false],
+["I let my conscience guide me.","V",false],
+["I go beyond what's expected of me.","C",false],
+["I see my plans through to completion.","C",false],
+["I sometimes decide too hastily.","C",true],
+["Little things rarely bother me.","N",false]
+];
+
+/* alternate phrasings for a subset of items — used to vary wording between sets */
+const altText = {
+  0:"I find it easy to strike up new friendships.",
+  3:"I thrive in the middle of a big crowd.",
+  6:"I'm the one who naturally ends up directing the group.",
+  9:"I rarely have a free moment in my day.",
+  12:"Thrills and excitement pull me in.",
+  17:"I extend trust to people fairly readily.",
+  23:"I bring tasks to a successful close, more often than not.",
+  26:"I head straight for what I'm aiming at.",
+  35:"I warm to strangers without much hesitation.",
+  37:"Given the chance, I'll step forward to guide the team.",
+  40:"I chase adventure whenever I can.",
+  49:"I keep things to myself rather than discuss my own life.",
+  54:"I hold true to whatever I've committed to.",
+  55:"Hard work is something I put in without complaint.",
+  63:"Meeting new people doesn't come easily to me.",
+  65:"There are moments I act in ways I wish I hadn't.",
+  70:"I have a talent for winning people over.",
+  76:"I let my imagination wander freely.",
+  86:"I dislike being seen as forceful with others.",
+  95:"Handling tasks feels effortless to me.",
+  99:"I keep every plan I make on track.",
+  111:"I can handle several tasks running in parallel.",
+  118:"Deep down, I believe people are generally good.",
+  121:"I care little about what others go through.",
+  130:"I don't waver once I've made up my mind.",
+  138:"Getting straight to work is second nature to me.",
+  141:"My attention gets pulled into whatever is troubling me.",
+  113:"I bounce back and take charge when situations demand it.",
+  62:"Being around only a small circle of trusted people suits me best.",
+  132:"I keep tabs on rules and can navigate around them if I choose to.",
+  139:"Most days, I'm unbothered by other people's struggles."
+};
+
+const sjtPool = [
+{
+  q:"You are on a bus and it reaches your stop, but you have not yet bought your ticket because of the heavy rush. What would you do?",
+  opts:[
+    ["Get off quickly to avoid the awkwardness.",0],
+    ["Call the conductor over, hand over the fare, and get the ticket.",3],
+    ["Pass the money to a nearby passenger to give the conductor.",1],
+    ["Hand the money to the driver instead.",2]
+  ]
+},
+{
+  q:"While walking beside a river — and knowing how to swim — you suddenly hear a child crying out, drowning. What would you do?",
+  opts:[
+    ["Jump in immediately to pull the child out.",3],
+    ["Hold back and see if someone else steps in first.",0],
+    ["Go looking for a trained lifeguard or diver.",1],
+    ["Comfort the child's parents instead.",1]
+  ]
+},
+{
+  q:"In an exam hall, you realise the paper is far tougher than you expected. What's the wisest response?",
+  opts:[
+    ["Complain to the examiner that the paper is out of syllabus.",0],
+    ["Encourage other candidates to walk out with you in protest.",0],
+    ["Try to glance at a neighbour's answers.",0],
+    ["Stay calm and answer as much as you genuinely know.",3]
+  ]
+},
+{
+  q:"At a dinner, your host insists you take another helping even though you're already full. How do you respond?",
+  opts:[
+    ["Refuse bluntly.",1],
+    ["Accept the extra helping anyway.",0],
+    ["Thank them warmly and explain you've already had plenty.",3],
+    ["Show visible annoyance at the host.",0]
+  ]
+},
+{
+  q:"You discover that someone you considered a close friend has been deceiving you. What is your next move?",
+  opts:[
+    ["Cut off all contact with them.",1],
+    ["Retaliate in kind.",0],
+    ["Calmly confront them and help them see their mistake.",3],
+    ["Spread the word to your other friends.",0]
+  ]
+},
+{
+  q:"You're in an underground parking area when the power suddenly cuts out, leaving everything pitch dark. What do you do?",
+  opts:[
+    ["Look for someone nearby who can help.",3],
+    ["Carefully feel your way toward your vehicle.",1],
+    ["Start shouting for assistance.",0],
+    ["Stand still and wait for the power to return.",1]
+  ]
+},
+{
+  q:"An upset customer is insisting on speaking to the senior manager about a complaint. What's your approach?",
+  opts:[
+    ["Try to handle the matter yourself.",1],
+    ["Stay patient and work to calm them down first.",3],
+    ["Consult your seniors and try to resolve their inconvenience.",2],
+    ["Tell them it isn't easy to get an appointment with the manager.",0]
+  ]
+},
+{
+  q:"During a field exercise, you notice a teammate quietly struggling to keep up but too proud to ask for help. What would you do?",
+  opts:[
+    ["Ignore it — it's not your responsibility.",0],
+    ["Publicly point out that they're falling behind.",0],
+    ["Quietly offer support without drawing attention to it.",3],
+    ["Report them to the instructor immediately.",1]
+  ]
+},
+{
+  q:"You are given an urgent task with a deadline that seems nearly impossible to meet. What is your first move?",
+  opts:[
+    ["Complain that the deadline is unreasonable.",0],
+    ["Start immediately and reassess priorities as you go.",3],
+    ["Wait for someone else to take the lead.",0],
+    ["Ask for the deadline to be pushed back before starting anything.",1]
+  ]
+},
+{
+  q:"A junior colleague openly disagrees with your decision in front of others. How do you respond?",
+  opts:[
+    ["Reprimand them sharply on the spot.",0],
+    ["Ignore the disagreement completely.",1],
+    ["Hear them out calmly, then explain your reasoning.",3],
+    ["Avoid the person afterward.",0]
+  ]
+}
+];
+
+/* Build base likert questions (index-aligned with `bank`) */
+const baseQuestions = bank.map((b,i)=>({
+  idx:i, type:"likert", text:b[0], trait:b[3]==="skip"?null:b[1], rev:b[2], lead:b[3]==="lead", skip:b[3]==="skip"
+}));
+
+/* =================================================================
+   SEEDED RNG — makes each "Set" reproducible but distinct
+================================================================= */
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(arr, rng){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(rng()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+const SET_COUNT = 6;
+let setNumber = 1;
+let questions = [];
+
+function buildQuestionSet(){
+  setNumber = Math.floor(Math.random()*SET_COUNT)+1;
+  const rng = mulberry32(setNumber*7919);
+
+  // shuffle likert order, and probabilistically swap in alt phrasing
+  const likert = seededShuffle(baseQuestions, rng).map(q=>{
+    const useAlt = altText.hasOwnProperty(q.idx) && rng() < 0.55;
+    return {...q, text: useAlt ? altText[q.idx] : q.text};
+  });
+
+  // choose 7 situational items from the pool of 10, shuffled
+  const sjtShuffled = seededShuffle(sjtPool, rng).slice(0,7);
+  const sjtQ = sjtShuffled.map(s=>({type:"sjt", text:s.q, opts:s.opts}));
+
+  const combined = likert.concat(sjtQ);
+  combined.forEach((q,i)=> q.n = i+1);
+  return combined;
+}
+
+const TOTAL = 150;
+
+/* =================================================================
+   STATE
+================================================================= */
+let current = 0;
+let answers = new Array(TOTAL).fill(null);
+let candidateName = "";
+let timeLeft = 30*60; // seconds
+let timerInterval = null;
+
+const el = id => document.getElementById(id);
+
+/* ---------- Landing logic ---------- */
+el("candidateName").addEventListener("input", e=>{
+  candidateName = e.target.value.trim();
+  el("startBtn").disabled = candidateName.length < 2;
+});
+el("candidateName").addEventListener("keydown", e=>{
+  if(e.key==="Enter" && !el("startBtn").disabled) startTest();
+});
+el("startBtn").addEventListener("click", startTest);
+
+function startTest(){
+  questions = buildQuestionSet();
+  answers = new Array(TOTAL).fill(null);
+  current = 0;
+  timeLeft = 30*60;
+
+  el("landing").classList.add("hidden");
+  el("test-screen").classList.remove("hidden");
+  el("candidateTag").textContent = "CANDIDATE: " + candidateName.toUpperCase();
+  el("setTag").textContent = "Set " + setNumber + " of " + SET_COUNT;
+  renderQuestion();
+  startTimer();
+}
+
+/* ---------- Timer ---------- */
+function startTimer(){
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    if(timeLeft <= 0){
+      timeLeft = 0;
+      updateTimerDisplay();
+      clearInterval(timerInterval);
+      computeReport(true);
+      return;
+    }
+    updateTimerDisplay();
+  },1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60);
+  const s = timeLeft%60;
+  el("timerText").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  const box = el("timerBox");
+  box.classList.remove("warn","danger");
+  if(timeLeft <= 60) box.classList.add("danger");
+  else if(timeLeft <= 300) box.classList.add("warn");
+}
+
+/* ---------- Test rendering ---------- */
+function renderQuestion(){
+  const q = questions[current];
+  el("qIndex").textContent = "ITEM " + String(q.n).padStart(3,"0") + " / " + TOTAL;
+  el("progressFill").style.width = ((current)/(TOTAL-1)*100) + "%";
+
+  let html = "";
+  if(q.type==="likert"){
+    html += `<div class="q-text">${q.text}</div>`;
+    html += `<div class="likert" id="likertRow">`;
+    LIKERT_LABELS.forEach((lbl,i)=>{
+      const val = i+1;
+      const sel = answers[current]===val ? "selected" : "";
+      html += `<div class="likert-opt ${sel}" data-val="${val}">
+                 <div class="dot"></div>
+                 <div class="lbl">${lbl}</div>
+               </div>`;
+    });
+    html += `</div>`;
+  } else {
+    html += `<div class="q-situational">Situational Judgment</div>`;
+    html += `<div class="q-text" style="font-size:20px;">${q.text}</div>`;
+    html += `<div class="sjt-grid" id="sjtGrid">`;
+    q.opts.forEach((o,i)=>{
+      const sel = answers[current]===i ? "selected" : "";
+      html += `<div class="sjt-opt ${sel}" data-val="${i}">
+                 <div class="mark"></div><div>${o[0]}</div>
+               </div>`;
+    });
+    html += `</div>`;
+  }
+  el("qBody").innerHTML = html;
+
+  document.querySelectorAll(".likert-opt, .sjt-opt").forEach(node=>{
+    node.addEventListener("click", ()=>{
+      answers[current] = parseInt(node.dataset.val, 10);
+      renderQuestion();
+    });
+  });
+
+  el("prevBtn").style.visibility = current===0 ? "hidden" : "visible";
+  const answered = answers[current] !== null;
+  el("nextBtn").disabled = !answered;
+  el("nextBtn").textContent = current===TOTAL-1 ? "Submit Assessment →" : "Next →";
+}
+
+el("prevBtn").addEventListener("click", ()=>{
+  if(current>0){ current--; renderQuestion(); window.scrollTo({top:0,behavior:"smooth"}); }
+});
+el("nextBtn").addEventListener("click", ()=>{
+  if(answers[current]===null) return;
+  if(current < TOTAL-1){
+    current++;
+    renderQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  } else {
+    computeReport(false);
+  }
+});
+
+/* =================================================================
+   SCORING
+================================================================= */
+function computeReport(timedOut){
+  clearInterval(timerInterval);
+  const sums = {O:[],C:[],E:[],A:[],N:[],V:[],LEAD:[],JUDGE:[]};
+
+  questions.forEach((q,i)=>{
+    const a = answers[i];
+    if(a===null || a===undefined) return;
+    if(q.type==="likert"){
+      if(q.skip || !q.trait) return;
+      let v = a;
+      if(q.rev) v = 8 - v;
+      sums[q.trait].push(v);
+      if(q.lead) sums.LEAD.push(v);
+    } else {
+      const pts = q.opts[a][1];
+      sums.JUDGE.push(pts/3*7);
+    }
+  });
+
+  const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 4;
+  const toPct = v => Math.round(((v-1)/6)*100);
+
+  const scores = {
+    Openness: toPct(avg(sums.O)),
+    Conscientiousness: toPct(avg(sums.C)),
+    Extraversion: toPct(avg(sums.E)),
+    Agreeableness: toPct(avg(sums.A)),
+    Stability: toPct(avg(sums.N)),
+    Integrity: toPct(avg(sums.V)),
+    Leadership: toPct(avg(sums.LEAD)),
+    Judgment: Math.round((avg(sums.JUDGE)/7)*100)
+  };
+
+  renderReport(scores, timedOut);
+}
+
+function bucket(v){
+  if(v>=70) return "high";
+  if(v>=40) return "mid";
+  return "low";
+}
+
+const NARRATIVES = {
+  Extraversion:{
+    high:"scores as strongly outgoing and socially confident — comfortable initiating contact, energised by group settings, and unlikely to hesitate in team environments.",
+    mid:"shows a balanced social style — comfortable in company but equally at ease working independently, adapting sociability to the situation.",
+    low:"presents as reserved and inward-focused, preferring smaller, familiar circles over large gatherings; this can translate into calm, low-drama presence but may require deliberate effort to engage larger teams."
+  },
+  Stability:{
+    high:"demonstrates strong emotional control — calm under pressure, slow to anger, and resistant to being rattled by setbacks or uncertainty.",
+    mid:"shows a moderate degree of emotional resilience, generally coping well but with occasional susceptibility to stress or frustration under sustained pressure.",
+    low:"reports higher emotional reactivity, worry, and mood variability; performance under acute stress or prolonged pressure should be monitored and supported."
+  },
+  Conscientiousness:{
+    high:"is highly disciplined, organised, and goal-directed — dependable in following through on tasks, plans, and standing orders without close supervision.",
+    mid:"shows reasonable discipline and follow-through, generally reliable but occasionally inconsistent when structure is lacking.",
+    low:"shows a preference for flexibility over rigid structure and may need clearer external direction and accountability to sustain consistent task completion."
+  },
+  Agreeableness:{
+    high:"is cooperative, trusting, and considerate of others — likely to build rapport quickly and prioritise team cohesion over personal advantage.",
+    mid:"balances cooperation with self-interest, generally getting along with others while still able to hold a firm position when required.",
+    low:"is more independent-minded and skeptical of others' motives, which can support objective, unsentimental decision-making but may require attention to team rapport."
+  },
+  Openness:{
+    high:"is intellectually curious, imaginative, and receptive to new ideas — likely to adapt well to novel problems and unconventional situations.",
+    mid:"shows a practical mix of curiosity and conventionality, open to new approaches without abandoning proven methods.",
+    low:"prefers familiar, concrete, well-established methods over abstract or untested approaches — a trait that supports consistency in routine-heavy roles."
+  },
+  Leadership:{
+    high:"shows a clear inclination to take charge, direct others, and assume responsibility in group situations — a strong marker for command and supervisory potential.",
+    mid:"is willing to lead when required but does not seek it out reflexively, functioning comfortably as either leader or team member.",
+    low:"tends to defer leadership to others and is more comfortable executing within a clear chain of command than initiating direction."
+  },
+  Integrity:{
+    high:"presents a strong internal moral compass, consistent honesty, and reliability in keeping commitments — a favourable indicator for positions of trust.",
+    mid:"shows generally sound ethical standards with typical, situational flexibility.",
+    low:"responses suggest room to strengthen consistency between stated values and reported behaviour; this scale also flags impression-management, so results should be read alongside interview data."
+  },
+  Judgment:{
+    high:"handled the situational-judgment scenarios with composure and sound decision-making, favouring measured, constructive responses over impulsive or evasive ones.",
+    mid:"handled most situational scenarios reasonably, with a mix of composed and reactive choices.",
+    low:"leaned toward avoidant or reactive responses in situational scenarios; structured decision-making training would likely be beneficial."
+  }
+};
+
+function renderReport(scores, timedOut){
+  el("test-screen").classList.add("hidden");
+  el("report-screen").classList.remove("hidden");
+
+  const dateStr = new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+  el("reportMeta").textContent = `CANDIDATE: ${candidateName.toUpperCase()} · DATE: ${dateStr} · SET ${setNumber} · FORM OPI-150` + (timedOut ? " · TIME EXPIRED" : "");
+
+  const composite = Math.round(
+    (scores.Stability*0.22) + (scores.Leadership*0.18) + (scores.Integrity*0.18) +
+    (scores.Conscientiousness*0.20) + (scores.Judgment*0.14) + (scores.Extraversion*0.08)
+  );
+
+  let verdict;
+  if(composite>=75){verdict="Highly Recommended";}
+  else if(composite>=58){verdict="Recommended";}
+  else if(composite>=40){verdict="Suitable with Development";}
+  else {verdict="Requires Further Assessment";}
+
+  el("verdictTag").textContent = verdict;
+  el("verdictScore").innerHTML = composite + "<span>/100</span>";
+
+  const order = ["Leadership","Stability","Conscientiousness","Integrity","Judgment","Extraversion","Agreeableness","Openness"];
+  const displayNames = {
+    Leadership:"Leadership & Initiative", Stability:"Emotional Stability",
+    Conscientiousness:"Discipline & Conscientiousness", Integrity:"Integrity & Reliability",
+    Judgment:"Judgment under Pressure", Extraversion:"Sociability & Energy",
+    Agreeableness:"Cooperation & Empathy", Openness:"Openness & Adaptability"
+  };
+  let barsHtml = "";
+  order.forEach(k=>{
+    barsHtml += `<div class="trait-row">
+      <div class="trait-top"><span class="trait-name">${displayNames[k]}</span><span class="trait-value">${scores[k]}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${scores[k]}%"></div></div>
+    </div>`;
+  });
+  el("traitBars").innerHTML = barsHtml;
+
+  let paragraphs = [];
+  if(timedOut){
+    paragraphs.push(`<p><em>Note: the 30-minute time limit was reached before every item was reviewed; unanswered items were excluded from scoring.</em></p>`);
+  }
+  paragraphs.push(`<p><strong>${candidateName}</strong> completed the Officer Personality Inventory (Set ${setNumber}). The response pattern indicates a candidate who ${NARRATIVES.Leadership[bucket(scores.Leadership)]}</p>`);
+  paragraphs.push(`<p>On emotional functioning, the candidate ${NARRATIVES.Stability[bucket(scores.Stability)]} In terms of task discipline, the profile ${NARRATIVES.Conscientiousness[bucket(scores.Conscientiousness)]}</p>`);
+  paragraphs.push(`<p>Interpersonally, the candidate ${NARRATIVES.Extraversion[bucket(scores.Extraversion)]} Socially, the profile also ${NARRATIVES.Agreeableness[bucket(scores.Agreeableness)]}</p>`);
+  paragraphs.push(`<p>On values and reliability, the candidate ${NARRATIVES.Integrity[bucket(scores.Integrity)]} When faced with the situational-judgment scenarios in this assessment, the candidate ${NARRATIVES.Judgment[bucket(scores.Judgment)]}</p>`);
+  paragraphs.push(`<p>Finally, in terms of cognitive style, the candidate ${NARRATIVES.Openness[bucket(scores.Openness)]}</p>`);
+  paragraphs.push(`<p><strong>Overall Assessment:</strong> With a composite suitability index of ${composite}/100, this profile is rated <strong>${verdict}</strong> for roles demanding structure, discipline and accountability under command. This result should be considered alongside interview, physical, and medical evaluation stages rather than in isolation.</p>`);
+  el("narrativeText").innerHTML = paragraphs.join("");
+
+  let tagsHtml = "";
+  order.forEach(k=>{
+    const b = bucket(scores[k]);
+    const cls = b==="high" ? "strong" : (b==="low" ? "watch" : "");
+    tagsHtml += `<div class="trait-tag ${cls}">${displayNames[k]}: ${b.toUpperCase()}</div>`;
+  });
+  el("tagsRow").innerHTML = tagsHtml;
+}
+
+el("restartBtn").addEventListener("click", ()=>{
+  clearInterval(timerInterval);
+  current = 0;
+  answers = new Array(TOTAL).fill(null);
+  el("report-screen").classList.add("hidden");
+  el("landing").classList.remove("hidden");
+  el("candidateName").value = "";
+  el("startBtn").disabled = true;
+  window.scrollTo({top:0});
+});
+
+el("printBtn").addEventListener("click", ()=> window.print());
+</script>
+</body>
+</html>
